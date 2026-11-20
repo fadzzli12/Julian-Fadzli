@@ -56,6 +56,19 @@ public class AttendanceGUI extends javax.swing.JFrame {
         tab4btnRefresh.addActionListener(evt -> tab4RefreshAction());
         tab5btnHapus.addActionListener(evt -> tab5HapusAction());
         tab5btnRefresh.addActionListener(evt -> tab5RefreshAction());
+
+        // menu Laporan (JasperReports)
+        ReportService reportService = SpringContext.get(ReportService.class);
+        javax.swing.JMenuBar menuBar = new javax.swing.JMenuBar();
+        javax.swing.JMenu menuLaporan = new javax.swing.JMenu("Laporan");
+        javax.swing.JMenuItem miPreview = new javax.swing.JMenuItem("Preview Laporan");
+        javax.swing.JMenuItem miPdf = new javax.swing.JMenuItem("Cetak ke PDF...");
+        miPreview.addActionListener(evt -> tampilkanLaporan(reportService, false));
+        miPdf.addActionListener(evt -> tampilkanLaporan(reportService, true));
+        menuLaporan.add(miPreview);
+        menuLaporan.add(miPdf);
+        menuBar.add(menuLaporan);
+        setJMenuBar(menuBar);
     }
 
     /** This method is called from within the constructor to
@@ -334,6 +347,32 @@ public class AttendanceGUI extends javax.swing.JFrame {
         service.recordAttendance(s.getStudentId(), status);
         javax.swing.JOptionPane.showMessageDialog(this,
                 "Absensi \"" + s.getName() + "\" tercatat sebagai " + status, "Sukses", 1);
+    }
+
+    private void tampilkanLaporan(ReportService reportService, boolean kePdf) {
+        try {
+            if (!kePdf) {
+                reportService.showPreview();
+                return;
+            }
+            javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+            chooser.setDialogTitle("Simpan Laporan PDF");
+            chooser.setSelectedFile(ReportService.defaultPdfFile());
+            if (chooser.showSaveDialog(this) != javax.swing.JFileChooser.APPROVE_OPTION) {
+                return;
+            }
+            java.io.File file = chooser.getSelectedFile();
+            if (!file.getName().toLowerCase().endsWith(".pdf")) {
+                file = new java.io.File(file.getAbsolutePath() + ".pdf");
+            }
+            reportService.exportPdf(file);
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Laporan tersimpan:\n" + file.getAbsolutePath());
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Gagal membuat laporan:\n" + ex.getMessage(),
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void tab4RefreshAction() {

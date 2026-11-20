@@ -63,6 +63,20 @@
             <artifactId>spring-tx</artifactId>
             <version>6.1.14</version>
         </dependency>
+
+        <!-- JasperReports: engine laporan (PDF / preview) -->
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports</artifactId>
+            <version>6.21.3</version>
+            <exclusions>
+                <!-- spring-jcl sudah menyediakan org.apache.commons.logging -->
+                <exclusion>
+                    <groupId>commons-logging</groupId>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
     </dependencies>
 
     <build>
