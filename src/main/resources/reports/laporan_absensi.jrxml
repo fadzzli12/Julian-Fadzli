@@ -1,268 +1,273 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
-              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
-              name="laporan_absensi"
-              language="java"
-              pageWidth="595" pageHeight="842"
-              columnWidth="555"
-              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
-
-    <property name="ireport.zoom" value="1.0"/>
-    <property name="ireport.x" value="0"/>
-    <property name="ireport.y" value="0"/>
-
-    <!-- ================= PARAMETER ================= -->
-    <parameter name="judul" class="java.lang.String"/>
-    <parameter name="periode" class="java.lang.String"/>
-    <parameter name="dicetak" class="java.lang.String"/>
-
-    <!-- ================= FIELD (dari bean AbsensiRow) ================= -->
-    <field name="no" class="java.lang.Integer"/>
-    <field name="nama" class="java.lang.String"/>
-    <field name="kelas" class="java.lang.String"/>
-    <field name="tanggal" class="java.lang.String"/>
-    <field name="jamMasuk" class="java.lang.String"/>
-    <field name="status" class="java.lang.String"/>
-
-    <!-- ================= VARIABEL ================= -->
-    <variable name="totalRecord" class="java.lang.Integer" calculation="Count">
-        <variableExpression><![CDATA[$F{no}]]></variableExpression>
-    </variable>
-    <variable name="jmlHadir" class="java.lang.Integer" calculation="Count">
-        <variableExpression><![CDATA["HADIR".equals($F{status}) ? $F{no} : null]]></variableExpression>
-    </variable>
-    <variable name="jmlIzin" class="java.lang.Integer" calculation="Count">
-        <variableExpression><![CDATA["IZIN".equals($F{status}) ? $F{no} : null]]></variableExpression>
-    </variable>
-    <variable name="jmlSakit" class="java.lang.Integer" calculation="Count">
-        <variableExpression><![CDATA["SAKIT".equals($F{status}) ? $F{no} : null]]></variableExpression>
-    </variable>
-    <variable name="jmlAlpa" class="java.lang.Integer" calculation="Count">
-        <variableExpression><![CDATA["ALPA".equals($F{status}) ? $F{no} : null]]></variableExpression>
-    </variable>
-
-    <!-- ================= TITLE ================= -->
-    <title>
-        <band height="96">
-        <staticText>
-            <reportElement x="0" y="0" width="555" height="30"/>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="18" isBold="true"/>
-            </textElement>
-            <text><![CDATA[SISTEM ABSENSI SISWA]]></text>
-        </staticText>
-        <staticText>
-            <reportElement x="0" y="30" width="555" height="20"/>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="12" isBold="true"/>
-            </textElement>
-            <text><![CDATA[Laporan Data Absensi]]></text>
-        </staticText>
-        <textField isBlankWhenNull="true">
-            <reportElement x="0" y="52" width="555" height="18"/>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="10"/>
-            </textElement>
-            <textFieldExpression><![CDATA[$P{periode}]]></textFieldExpression>
-        </textField>
-        <line>
-            <reportElement x="0" y="76" width="555" height="1"/>
-            <graphicElement>
-                <pen lineWidth="1.5"/>
-            </graphicElement>
-        </line>
-        </band>
-    </title>
-
-    <!-- ================= HEADER KOLOM ================= -->
-    <columnHeader>
-        <band height="26">
-        <textField>
-            <reportElement x="0" y="0" width="35" height="26" mode="Opaque" backcolor="#DCE6F1"/>
-            <box><pen lineWidth="0.5"/></box>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9" isBold="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["No"]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="35" y="0" width="150" height="26" mode="Opaque" backcolor="#DCE6F1"/>
-            <box><pen lineWidth="0.5"/></box>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9" isBold="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Nama Siswa"]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="185" y="0" width="80" height="26" mode="Opaque" backcolor="#DCE6F1"/>
-            <box><pen lineWidth="0.5"/></box>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9" isBold="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Kelas"]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="265" y="0" width="100" height="26" mode="Opaque" backcolor="#DCE6F1"/>
-            <box><pen lineWidth="0.5"/></box>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9" isBold="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Tanggal"]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="365" y="0" width="85" height="26" mode="Opaque" backcolor="#DCE6F1"/>
-            <box><pen lineWidth="0.5"/></box>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9" isBold="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Jam Masuk"]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="450" y="0" width="105" height="26" mode="Opaque" backcolor="#DCE6F1"/>
-            <box><pen lineWidth="0.5"/></box>
-            <textElement textAlignment="Center" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9" isBold="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Status"]]></textFieldExpression>
-        </textField>
-        </band>
-    </columnHeader>
-
-    <!-- ================= DETAIL ================= -->
-    <detail>
-        <band height="22">
-            <textField isBlankWhenNull="true">
-                <reportElement x="0" y="0" width="35" height="22"/>
-                <box><pen lineWidth="0.5"/></box>
-                <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$F{no}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="35" y="0" width="150" height="22"/>
-                <box leftPadding="4"><pen lineWidth="0.5"/></box>
-                <textElement verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="185" y="0" width="80" height="22"/>
-                <box><pen lineWidth="0.5"/></box>
-                <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$F{kelas}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="265" y="0" width="100" height="22"/>
-                <box><pen lineWidth="0.5"/></box>
-                <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="365" y="0" width="85" height="22"/>
-                <box><pen lineWidth="0.5"/></box>
-                <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$F{jamMasuk}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-                <reportElement x="450" y="0" width="105" height="22"/>
-                <box><pen lineWidth="0.5"/></box>
-                <textElement textAlignment="Center" verticalAlignment="Middle">
-                    <font fontName="SansSerif" size="9"/>
-                </textElement>
-                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
-            </textField>
-        </band>
-    </detail>
-
-    <!-- ================= FOOTER HALAMAN ================= -->
-    <pageFooter>
-        <band height="28">
-        <line>
-            <reportElement x="0" y="0" width="555" height="1"/>
-            <graphicElement><pen lineWidth="0.5"/></graphicElement>
-        </line>
-        <textField isBlankWhenNull="true">
-            <reportElement x="0" y="4" width="380" height="18"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="8" isItalic="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Dicetak: " + $P{dicetak}]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="380" y="4" width="175" height="18"/>
-            <textElement textAlignment="Right" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="8"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
-        </textField>
-        </band>
-    </pageFooter>
-
-    <!-- ================= RINGKASAN ================= -->
-    <summary>
-        <band height="76">
-        <line>
-            <reportElement x="0" y="0" width="555" height="1"/>
-            <graphicElement><pen lineWidth="1"/></graphicElement>
-        </line>
-        <textField>
-            <reportElement x="0" y="6" width="555" height="20"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="10" isBold="true"/>
-            </textElement>
-            <textFieldExpression><![CDATA["Total data absensi: " + $V{totalRecord} + " baris"]]></textFieldExpression>
-        </textField>
-        <staticText>
-            <reportElement x="0" y="30" width="120" height="18"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9"/>
-            </textElement>
-            <text><![CDATA[Rekap status:]]></text>
-        </staticText>
-        <textField>
-            <reportElement x="120" y="30" width="110" height="18"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9"/>
-            </textElement>
-            <textFieldExpression><![CDATA["HADIR = " + $V{jmlHadir}]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="230" y="30" width="110" height="18"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9"/>
-            </textElement>
-            <textFieldExpression><![CDATA["IZIN = " + $V{jmlIzin}]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="340" y="30" width="110" height="18"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9"/>
-            </textElement>
-            <textFieldExpression><![CDATA["SAKIT = " + $V{jmlSakit}]]></textFieldExpression>
-        </textField>
-        <textField>
-            <reportElement x="450" y="30" width="105" height="18"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9"/>
-            </textElement>
-            <textFieldExpression><![CDATA["ALPA = " + $V{jmlAlpa}]]></textFieldExpression>
-        </textField>
-        <staticText>
-            <reportElement x="0" y="52" width="200" height="18"/>
-            <textElement verticalAlignment="Middle">
-                <font fontName="SansSerif" size="9"/>
-            </textElement>
-            <text><![CDATA[Sistem Absensi - Laporan otomatis]]></text>
-        </staticText>
-        </band>
-    </summary>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_absensi" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f5d3e4a3-b4bc-4fda-b6d2-ef7037768975">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="judul" class="java.lang.String"/>
+	<parameter name="periode" class="java.lang.String"/>
+	<parameter name="dicetak" class="java.lang.String"/>
+	<field name="no" class="java.lang.Integer"/>
+	<field name="nama" class="java.lang.String"/>
+	<field name="kelas" class="java.lang.String"/>
+	<field name="tanggal" class="java.lang.String"/>
+	<field name="jamMasuk" class="java.lang.String"/>
+	<field name="status" class="java.lang.String"/>
+	<variable name="totalRecord" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{no}]]></variableExpression>
+	</variable>
+	<variable name="jmlHadir" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["HADIR".equals($F{status}) ? $F{no} : null]]></variableExpression>
+	</variable>
+	<variable name="jmlIzin" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["IZIN".equals($F{status}) ? $F{no} : null]]></variableExpression>
+	</variable>
+	<variable name="jmlSakit" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["SAKIT".equals($F{status}) ? $F{no} : null]]></variableExpression>
+	</variable>
+	<variable name="jmlAlpa" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["ALPA".equals($F{status}) ? $F{no} : null]]></variableExpression>
+	</variable>
+	<title>
+		<band height="96">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="30" uuid="6898c698-6873-4855-be74-06085ec70f73"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SISTEM ABSENSI SISWA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="30" width="555" height="20" uuid="9efca844-72be-437a-a5e0-cc0807d2754f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Laporan Data Absensi]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="52" width="555" height="18" uuid="3ec524ba-473d-4643-9851-74897827ef84"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{periode}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="76" width="555" height="1" uuid="9a45b06a-bf9f-4403-b3db-3d8a1296627a"/>
+				<graphicElement>
+					<pen lineWidth="1.5"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="26">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="35" height="26" backcolor="#DCE6F1" uuid="0cd1ed9c-8cc5-4a09-bed4-7305a8009943"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["No"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="35" y="0" width="150" height="26" backcolor="#DCE6F1" uuid="f38459eb-47b1-4013-b890-6cc0cb98cfc0"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nama Siswa"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="185" y="0" width="80" height="26" backcolor="#DCE6F1" uuid="79443824-204f-4676-8072-ff4cc4f03334"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Kelas"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="265" y="0" width="100" height="26" backcolor="#DCE6F1" uuid="fbb36bf9-7fd6-4bde-b9a4-c5c5149b2a1c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tanggal"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="365" y="0" width="85" height="26" backcolor="#DCE6F1" uuid="6d955c78-e03c-4780-a291-cc72cc7cb4dd"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Jam Masuk"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="450" y="0" width="105" height="26" backcolor="#DCE6F1" uuid="3e5d1090-fb03-4818-a1bf-8ae3a290248a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="35" height="22" uuid="64daf154-4a53-44f6-80f3-bd8c74792778"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{no}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="35" y="0" width="150" height="22" uuid="1bdf1e1c-2cc0-41e4-8b9f-98615f9ed4db"/>
+				<box leftPadding="4">
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="0" width="80" height="22" uuid="277b3ea8-6329-4170-a367-a22ae38add09"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{kelas}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="265" y="0" width="100" height="22" uuid="22845013-770e-4c1c-872b-7f01ea352582"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="365" y="0" width="85" height="22" uuid="a8e5c4b8-7e7d-4915-9389-3da461d743cb"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jamMasuk}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="450" y="0" width="105" height="22" uuid="17205285-362f-42e1-9665-21fc693d7c6a"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="28">
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" uuid="d08b80f3-90e4-4d8d-a6d5-6132f6c93de5"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="4" width="380" height="18" uuid="0e0b0ee6-16a8-40fa-9ba0-8e08b7882bc7"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Dicetak: " + $P{dicetak}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="380" y="4" width="175" height="18" uuid="14585a13-77ca-4068-bc6b-9f63d5c13c68"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="76">
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" uuid="c2769ed7-a51d-483b-acca-e2616edb12ea"/>
+				<graphicElement>
+					<pen lineWidth="1.0"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="0" y="6" width="555" height="20" uuid="cba6afa2-cde1-4ed4-b138-cf9d92a88996"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total data absensi: " + $V{totalRecord} + " baris"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="30" width="120" height="18" uuid="fb4a529b-2b3e-47a2-b301-3d3429f7b440"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[Rekap status:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="120" y="30" width="110" height="18" uuid="1387e682-fd2e-41c2-94d1-26ae3655722c"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["HADIR = " + $V{jmlHadir}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="30" width="110" height="18" uuid="399da346-8c72-470f-89e0-39639b3f0a03"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["IZIN = " + $V{jmlIzin}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="340" y="30" width="110" height="18" uuid="c1c1c461-2907-4654-a61b-1ca3a52a4af5"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SAKIT = " + $V{jmlSakit}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="450" y="30" width="105" height="18" uuid="9434f099-4d67-48a9-a807-dc6ac0d018ca"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ALPA = " + $V{jmlAlpa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="52" width="200" height="18" uuid="c0372864-828c-43bc-92e6-ba963adfc993"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9"/>
+				</textElement>
+				<text><![CDATA[Sistem Absensi - Laporan otomatis]]></text>
+			</staticText>
+		</band>
+	</summary>
 </jasperReport>

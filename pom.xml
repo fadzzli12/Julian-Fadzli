@@ -64,6 +64,13 @@
             <version>6.1.14</version>
         </dependency>
 
+        <!-- FlatLaf: look & feel modern untuk Swing -->
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.5.4</version>
+        </dependency>
+
         <!-- JasperReports: engine laporan (PDF / preview) -->
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
